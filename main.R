@@ -90,11 +90,6 @@ american_bin_tree = function(T, n, S_0, K, r, q_div, sigma, get_vega, d_sigma){
 
 
 
-
-
-
-
-
 # Function to calculate call and put American prices with a trinomial tree for multiple strike prices.
 
 american_tri_tree = function(T, n, S_0, K, r, q_div, sigma, get_vega, d_sigma){
@@ -189,6 +184,49 @@ american_tri_tree = function(T, n, S_0, K, r, q_div, sigma, get_vega, d_sigma){
 
 
 
+a = american_bin_tree(T = 8/252,
+                    n = 100,
+                    S_0 = 739.95,
+                    K = c(735,736,737,738,739,740,741,742,743,744,745),
+                    r = 0.05,
+                    q_div = 0.0104,
+                    sigma = 0.20,
+                    get_vega = T,
+                    d_sigma = 0.01)
+
+a$call
+a$put
+
+
+b = american_tri_tree(T = 8/252,
+                      n = 100,
+                      S_0 = 739.95,
+                      K = c(735,736,737,738,739,740,741,742,743,744,745),
+                      r = 0.05,
+                      q_div = 0.0104,
+                      sigma = 0.20,
+                      get_vega = T,
+                      d_sigma = 0.01)
+
+b$call
+b$put
+
+
+
+
+
+
+
+library(quantmod)
+
+historic = getSymbols("SPY", from = "2025-01-01")
+
+
+
+
+
+
+
 # american_monte_carlo = function(T, n, n_sim, S_0, K, r, q_div, sigma, get_vega, d_sigma){
 #   dt = T/n
 #   sims = array(data = NA, dim = c(n_sim, n+1))
@@ -246,49 +284,3 @@ american_tri_tree = function(T, n, S_0, K, r, q_div, sigma, get_vega, d_sigma){
 #                       sigma = 0.20,
 #                       get_vega = T,
 #                       d_sigma = 0.01)
-
-
-
-
-
-
-a = american_bin_tree(T = 8/252,
-                    n = 1000,
-                    S_0 = 739.95,
-                    K = c(735,736,737,738,739,740,741,742,743,744,745),
-                    r = 0.05,
-                    q_div = 0.0104,
-                    sigma = 0.20,
-                    get_vega = T,
-                    d_sigma = 0.01)
-
-a$call
-a$put
-
-
-
-b = american_tri_tree(T = 8/252,
-                      n = 1000,
-                      S_0 = 739.95,
-                      K = c(735,736,737,738,739,740,741,742,743,744,745),
-                      r = 0.05,
-                      q_div = 0.0104,
-                      sigma = 0.20,
-                      get_vega = T,
-                      d_sigma = 0.01)
-
-b$call
-b$put
-
-
-
-
-
-
-
-
-library(quantmod)
-
-historic = getSymbols("SPY", from = "2025-01-01")
-
-
