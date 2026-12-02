@@ -7,3 +7,6 @@ r <- r_pct / 100
 r
 
 plot(Cl(IRX), main = "13-week T-bill rate, Oct 16 - Nov 16, 2026")  
+
+r_pct
+r
