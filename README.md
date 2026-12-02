@@ -68,6 +68,13 @@ Both binomial tree (american_bin_tree) and trinomial tree (american_tri_tree) bo
 ### 4.1. Numerical Convergence and Validation
 
 ### 4.2. Model Prices v.s. Market Prices
+I think we should do a short, intermediate and long term maturity date
+
+I am thinking 
+ - 11/20/2026   4 trading days
+ - 11/27/2026   8 trading days
+ - 12/4/2026    13 trading days
+
 
 ### 4.3. Option Sensitivity Analysis and Greeks
 
