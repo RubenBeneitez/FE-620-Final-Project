@@ -26,14 +26,36 @@ The team will evaluate both American call and put options on SPY using numerical
 
 
 ### 2.2. Volatility Estimation
+for volatility the team used the closing price of SPY over 1 year 11/13/2025 to 11/16/2026 obtained from ???
+
+creates time series using closing price.
+calculates daily log return for each trading day.nder the Black-Scholes model the log-returns are iid normally
+distributed random variables with mean μ = r − 1
+2 σ2 and variance V ar(u) =
+σ2τ where τ = 1/252 the one-day time interval
+
+The team used a lookback window of lengthes: 6, 3, and 1 months. This is obtained using (formula (2) in the sample insert) and statistical error of the estimate is (formula (3) from sample)
+
+rolling look back window fixed 21 trading days a month
+
+> vol_table
+  Window Days    Sigma     Error
+1    12m  252 13.73706 0.6118973
+2     6m  126 14.19800 0.8943897
+3     3m   63 14.71341 1.3107750
+4     1m   21 22.03488 3.4000553
+
 
 ### 2.3. Risk-Free Rate Estimation
 
 ### 2.4. SPY Options Market Data
 
 ### 2.5. Summary of Model Parameters
+s_0 is 11/16/2026 SPY closing price of 739.95
 
 ## 3. Pricing Methodology and Numerical Implementation
+
+Both binomial tree (american_bin_tree) and trinomial tree (american_tri_tree) both price American call and puts by building a tree of possible underlying prices, then work backward from expiration.
 
 ### 3.1. Binomial Tree
 
