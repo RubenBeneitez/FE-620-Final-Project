@@ -26,7 +26,7 @@ The team will evaluate both American call and put options on SPY using numerical
 
 
 ### 2.2. Volatility Estimation
-for volatility the team used the closing price of SPY over 1 year 11/13/2025 to 11/16/2026 obtained from ???
+for volatility the team used the closing price of SPY over 1 year 11/13/2025 to 11/16/2026 obtained from .csv file obtained using Bloomberg. 
 
 creates time series using closing price.
 calculates daily log return for each trading day.nder the Black-Scholes model the log-returns are iid normally
