@@ -23,7 +23,7 @@ The team will evaluate both American call and put options on SPY using numerical
 ## 2. Market Data Analysis and Model Parameter Estimation
 
 ### 2.1. SPY Historical Price Data
-
+The team downloaded market data for daily prices of SPY ETF from Yahoo Finance.
 
 ### 2.2. Volatility Estimation
 for volatility the team used the closing price of SPY over 1 year 11/13/2025 to 11/16/2026 obtained from ???
@@ -47,11 +47,13 @@ rolling look back window fixed 21 trading days a month
 
 
 ### 2.3. Risk-Free Rate Estimation
+The risk-free rate depends on maturity, so there is not a single risk freerate
 
 ### 2.4. SPY Options Market Data
+SPY Option Market Data was collected from Bloomberg
 
 ### 2.5. Summary of Model Parameters
-s_0 is 11/16/2026 SPY closing price of 739.95
+spot price s_0 is 11/16/2026 SPY closing price of 739.95
 
 ## 3. Pricing Methodology and Numerical Implementation
 
@@ -74,6 +76,8 @@ I am thinking
  - 11/20/2026   4 trading days
  - 11/27/2026   8 trading days
  - 12/4/2026    13 trading days
+
+I think we should use 4-week (1 month) treasury bill to model these options bc it most closely matches options remaining life
 
 
 ### 4.3. Option Sensitivity Analysis and Greeks
