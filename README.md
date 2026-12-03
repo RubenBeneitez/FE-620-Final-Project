@@ -47,7 +47,7 @@ rolling look back window fixed 21 trading days a month
 
 
 ### 2.3. Risk-Free Rate Estimation
-The risk-free rate depends on maturity, so there is not a single risk freerate
+The risk-free rate depends on maturity, so there is not a single risk free rate however, we proxy it with 1 month US T-bill yield using daily data from Bloomberg. Over the month the rates were considerably worn 3.90% to 4.00%. We use 4.0% as it is the rate of our valuation, which takes place on 11/16/2026. Since, the binomial discount is continuous, we took the log of our r (ln(1.04)) = 3.92%. 
 
 ### 2.4. SPY Options Market Data
 SPY Option Market Data was collected from Bloomberg
