@@ -16,3 +16,4 @@ c(r_pct = r_pct, r = r, r_cont = r_cont) * 100
 
 plot(rate[paste0(val_date - 31, "/", val_date)],
      main = "1-month T-bill yield (Bloomberg USGG1M)")
+
