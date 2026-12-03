@@ -85,6 +85,32 @@ I think we should use 4-week (1 month) treasury bill to model these options bc i
 ## 5. Hedging Analysis
 
 ### 5.1. Delta Hedging Methodology
+American put option on SPY expiring on 12.4.2026
+
+put option becasue SPY pays dividends quarterly next ex-dividend date: 12/18/2026 (13 trading days) 12/4 also gives a longer observation period 
+
+next pay date: 1/29/2027
+
+with out interveining dividend and American call behaves identically to European call therefore we picked put option
+
+calculate everyday/ rebalance everyday
+
+
+column title: Days, stock price, delta, shares puchased, cost of shares purchased
+
+
+* How would we model for past 12/2 as we do not have the stock prices for
+  * wait and get data for SPY those days
+  * calculate options theoretical price and delta each day using that days observed SPY closing price
+  * remaining time to maturity
+  * risk free rate
+  * dividend
+  * assumption
+  * origional stike price
+
+chose K that is at the money so it would equal the spot price becauserequiews more frequent rehedging and as spot ossilates maximizes gamma and sensitivity near spot
+
+we will hedge one american put opetion on SPY
 
 ### 5.2. Dynamic Hedging Simulation
 
