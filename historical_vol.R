@@ -1,8 +1,8 @@
-library(quantmod) 
+library(quantmod)
 
 df <- read.csv("data/SPY.csv")
 df$Dates <- as.Date(df$Dates, format = "%m/%d/%Y")
-prices <- xts(df$PX_CLOSE_1D, order.by = df$Dates)         # make a time series
+prices <- xts(df$PX_CLOSE_1D, order.by = df$Dates)
 prices <- prices["/2026-11-16"]
 
 u <- na.omit(diff(log(prices)))
