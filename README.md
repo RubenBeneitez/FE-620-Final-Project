@@ -4,3 +4,4 @@
  To do Melody:
   - go over/check delta hedge
   - check how many shares in option and what volume entails
+  - update models to use BBG data
