@@ -184,7 +184,7 @@ american_tri_tree = function(T, n, S_0, K, r, q_div, sigma, get_vega, d_sigma){
 
 
 
-a = american_bin_tree(T = 8/252,
+a = american_bin_tree(T = 13/252,
                     n = 100,
                     S_0 = 739.95,
                     K = c(735,736,737,738,739,740,741,742,743,744,745),
@@ -198,7 +198,7 @@ a$call
 a$put
 
 
-b = american_tri_tree(T = 8/252,
+b = american_tri_tree(T = 13/252,
                       n = 100,
                       S_0 = 739.95,
                       K = c(735,736,737,738,739,740,741,742,743,744,745),
