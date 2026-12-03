@@ -1,6 +1,6 @@
 library(quantmod) 
 
-df <- read.csv("data/SPY_yfinance.csv")            
+df <- read.csv(file.choose())       
 df$Date <- as.Date(df$Date)                         
 prices <- xts(df$Close, order.by = df$Date)         # make a time series
 prices <- prices["/2026-11-13"]                     # up to Nov 13
