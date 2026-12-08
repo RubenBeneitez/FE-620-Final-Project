@@ -1,8 +1,8 @@
 source("main.R")
 
-df <- read.csv("data/SPY_yfinance.csv")
-df$Date <- as.Date(df$Date)
-SPY_prices <- xts(df$Close, order.by = df$Date)
+df <- read.csv("data/SPY.csv")
+df$Dates <- as.Date(df$Dates, format = "%m/%d/%Y")
+SPY_prices <- xts(df$PX_CLOSE_1D, order.by = df$Dates)
 SPY_prices <- SPY_prices["2026-11-13/2026-12-04"]
 
 # Get initial stock price from data
