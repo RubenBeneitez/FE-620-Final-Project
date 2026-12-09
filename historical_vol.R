@@ -2,10 +2,10 @@ library(quantmod)
 
 df <- read.csv("data/SPY.csv")
 df$Dates <- as.Date(df$Dates, format = "%m/%d/%Y")
-prices <- xts(df$PX_CLOSE_1D, order.by = df$Dates)
 prices <- prices["/2026-11-13"]   #this date b/c 11/16 is monday
 
-u <- na.omit(diff(log(prices)))
+u <- diff(log(prices))
+
 
 u12 <- u["2025-11-13/2026-11-13"]
 u6 <- u["2026-05-18/2026-11-13"]
