@@ -13,9 +13,9 @@ option_calcs <- american_bin_tree(T = 13/252,
                                   n = 100,
                                   S_0 = S_0,
                                   K = c(740),
-                                  r = 0.05,
+                                  r = 0.03994175,
                                   q_div = 0.0104,
-                                  sigma = 22.05465,
+                                  sigma = 22.96610,
                                   get_vega = T,
                                   d_sigma = 0.01)
 
@@ -37,9 +37,9 @@ for (i in seq_len(num_days)) {
                                        n = 100,
                                        S_0 = current_price,
                                        K = c(740),
-                                       r = 0.05,
+                                       r = 0.03994175,
                                        q_div = 0.0104,
-                                       sigma = 22.05465,
+                                       sigma = 22.96610,
                                        get_vega = FALSE,
                                        d_sigma = 0.01)
 
