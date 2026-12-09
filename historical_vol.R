@@ -1,4 +1,3 @@
-library(quantmod)
 
 df <- read.csv("data/SPY.csv")
 df$Dates <- as.Date(df$Dates, format = "%m/%d/%Y")
@@ -32,3 +31,4 @@ vol_table <- data.frame(
 )
 vol_table$Error <- vol_table$Sigma / sqrt(2 * vol_table$Days)
 vol_table
+

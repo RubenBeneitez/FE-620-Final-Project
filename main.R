@@ -184,13 +184,13 @@ american_tri_tree = function(T, n, S_0, K, r, q_div, sigma, get_vega, d_sigma){
 
 
 
-a = american_bin_tree(T = 13/252,
+a = american_bin_tree(T = 4/252,
                     n = 100,
                     S_0 = 739.95,
-                    K = c(735,736,737,738,739,740,741,742,743,744,745),
-                    r = 0.05,
-                    q_div = 0.0104,
-                    sigma = 0.20,
+                    K = c(730,735,740,745,750),
+                    r = 0.03994175,
+                    q_div = 0,
+                    sigma = 0.2203486,
                     get_vega = T,
                     d_sigma = 0.01)
 
@@ -201,86 +201,45 @@ a$put
 b = american_tri_tree(T = 13/252,
                       n = 100,
                       S_0 = 739.95,
-                      K = c(735,736,737,738,739,740,741,742,743,744,745),
-                      r = 0.05,
-                      q_div = 0.0104,
-                      sigma = 0.20,
+                      K = c(600,650,675,700,710,720,730,740,750,760,770,780,790,800,850,900),
+                      r = 0.03994175,
+                      q_div = 0,
+                      sigma = 0.2203486,
                       get_vega = T,
                       d_sigma = 0.01)
 
 b$call
 b$put
 
+plot(b$call$Strike,b$call$Delta, type = "o", main = "Delta vs Strike Price for Call Options", xlab = "Strike Price ($)", ylab = "Delta ($)")
+plot(b$put$Strike,b$put$Delta, type = "o", main = "Delta vs Strike Price for Put Options", xlab = "Strike Price ($)", ylab = "Delta ($)")
 
 
+plot(b$call$Strike,b$call$Gamma, type = "o", main = "Gamma vs Strike Price for Call Options", xlab = "Strike Price ($)", ylab = "Gamma ($)")
+plot(b$put$Strike,b$put$Gamma, type = "o", main = "Gamma vs Strike Price for Put Options", xlab = "Strike Price ($)", ylab = "Gamma ($)")
+
+plot(b$call$Strike,b$call$Theta, type = "o", main = "Theta vs Strike Price for Call Options", xlab = "Strike Price ($)", ylab = "Theta ($)")
+plot(b$put$Strike,b$put$Theta, type = "o", main = "Theta vs Strike Price for Put Options", xlab = "Strike Price ($)", ylab = "Theta ($)")
+
+plot(b$call$Strike,b$call$Vega, type = "o", main = "Vega vs Strike Price for Call Options", xlab = "Strike Price ($)", ylab = "Vega ($)")
+plot(b$put$Strike,b$put$Vega, type = "o", main = "Vega vs Strike Price for Put Options", xlab = "Strike Price ($)", ylab = "Vega ($)")
 
 
+## 4 dec
+# call_exact = c(20.01499176,16.5,13.23500013,10.30499983,7.730000019)
+# put_exact = c(8.429999828,9.925000191,11.69499969,13.80000019,16.26500702)
 
 
-library(quantmod)
+## 20 nov
+call_exact = c(14.28499985,10.75999975,7.675000191,5.135000229,3.170000553)
+put_exact = c(3.840000153,5.309999943,7.245000362,9.739999771,12.81500006)
 
-historic = getSymbols("SPY", from = "2025-01-01")
+call_df = list(a$call$Strike, call_exact, a$call$Call, abs(call_exact-a$call$Call)/a$call$Call*100, b$call$Call, abs(call_exact-b$call$Call)/b$call$Call*100)
+call_df = as.data.frame(call_df)
+write.csv(call_df, "call_table.csv")
+
+put_df = list(a$put$Strike, put_exact, a$put$Put, abs(put_exact-a$put$Put)/a$put$Put*100, b$put$Put, abs(put_exact-b$put$Put)/b$put$Put*100)
+put_df = as.data.frame(put_df)
+write.csv(put_df, "put_table.csv")
 
 
-
-
-
-
-
-# american_monte_carlo = function(T, n, n_sim, S_0, K, r, q_div, sigma, get_vega, d_sigma){
-#   dt = T/n
-#   sims = array(data = NA, dim = c(n_sim, n+1))
-#   sims[,1] = S_0
-#   for (i in 1:n_sim) {
-#     for (j in 2:(n+1)) {
-#       sims[i,j] = sims[i,j-1]*exp(sigma*sqrt(dt)*rnorm(1,0,1) + (r-q_div-sigma^2/2)*dt)
-#     }
-#   }
-#   value_call = array(data = NA, dim = c(n_sim, n+1, length(K)))
-#   value_put = array(data = NA, dim = c(n_sim, n+1, length(K)))
-#   for (k in 1:length(K)) {
-#     value_call[,n+1,k] = pmax(sims[,n+1]-K[k], 0)
-#     value_put[,n+1,k] = pmax(K[k]-sims[,n+1], 0)
-#     
-#     for (j in seq(n, 1, by=-1)) {
-#       points = data.frame(S = sims[,j], C = exp(-r*dt)*value_call[,j+1,k], P = exp(-r*dt)*value_put[,j+1,k])
-#       call = points[points$S > K[k],]
-#       put = points[points$S < K[k],]
-#       
-#       call_model = lm(C~poly(S,2,raw = TRUE), data = call)
-#       put_model = lm(P~poly(S,2,raw = TRUE), data = put)
-#       
-#       for (i in 1:n_sim) {
-#         if (sims[i,j] >= K[k]) {
-#           if (length(call)>=3) {
-#             value_call[i,j,k] = pmax(sims[i,j]-K[k], as.numeric(predict(call_model, newdata = data.frame(S = sims[i,j]))))
-#             value_put[i,j,k] = exp(-r*dt)*value_put[i,j+1,k]
-#           } else {
-#             value_call[i,j,k] = exp(-r*dt)*value_call[i,j+1,k]
-#             value_put[i,j,k] = exp(-r*dt)*value_put[i,j+1,k]
-#           }
-#         } else if (length(put)>=3) {
-#           value_put[i,j,k] = pmax(K[k]-sims[i,j], as.numeric(predict(put_model, newdata = data.frame(S = sims[i,j]))))
-#           value_call[i,j,k] = exp(-r*dt)*value_call[i,j+1,k]
-#           } else {
-#             value_put[i,j,k] = exp(-r*dt)*value_put[i,j+1,k]
-#             value_call[i,j,k] = exp(-r*dt)*value_call[i,j+1,k]
-#           }
-#         }
-#       }
-#     }
-#   return(list(call=value_call,put=value_put))
-# }
-# 
-# 
-# 
-# d = american_monte_carlo(T = 8/252,
-#                       n = 100,
-#                       n_sim = 1e2,
-#                       S_0 = 739.95,
-#                       K = c(741),#,736,737,738,739,740,741,742,743,744,745),
-#                       r = 0.05,
-#                       q_div = 0.0104,
-#                       sigma = 0.20,
-#                       get_vega = T,
-#                       d_sigma = 0.01)
