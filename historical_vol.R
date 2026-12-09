@@ -32,4 +32,3 @@ vol_table <- data.frame(
 )
 vol_table$Error <- vol_table$Sigma / sqrt(2 * vol_table$Days)
 vol_table
-
