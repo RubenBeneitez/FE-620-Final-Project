@@ -31,8 +31,8 @@ for (i in seq_len(num_days)) {
                                        S_0 = current_price,
                                        K = c(740),
                                        r = 0.03994175,
-                                       q_div = 0.0104,
-                                       sigma = 0.2296610,
+                                       q_div = 0,
+                                       sigma = 0.2203486,
                                        get_vega = FALSE,
                                        d_sigma = 0.01)
 
