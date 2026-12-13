@@ -3,8 +3,6 @@ library(xts)
 tb <- read.csv("data/tbill_4week.csv")
 head(tb)
 
-#calendar day
-
 tb$Date <- as.Date(tb$Date, format = "%m/%d/%Y")
 rate <- xts(tb$PX_LAST, order.by = tb$Date)
 
@@ -17,7 +15,10 @@ plot_start <- val_date - 15
 plot_end <- val_date + 15
 rate_month <- rate[paste0(plot_start, "/", plot_end)]
 
+png("tbill_4week.png", width = 1200, height = 800, res = 150)
+
 plot(rate_month,
      main = "4-Week T-bill yield (Bloomberg USGG1M)",
      xlab = "Date",
      ylab = "Yield (%)")
+dev.off()
