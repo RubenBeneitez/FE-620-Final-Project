@@ -1,4 +1,7 @@
-source("main.R")
+library(ggplot2)
+library(xts)
+
+source("american_trees.R")
 
 df <- read.csv("data/SPY.csv")
 df$Dates <- as.Date(df$Dates, format = "%m/%d/%Y")
@@ -85,3 +88,82 @@ print(delta_hedge_table)
 cat("\nUnhedged long put P&L at maturity: $", round(unhedged_pnl, 2), "\n", sep = "")
 cat("Cumulative delta-hedged P&L at maturity: $",
     round(cumulative_hedged_pnl[num_days], 2), "\n", sep = "")
+
+
+
+
+
+# Calculate daily hedge adjustments
+plot_data <- delta_hedge_table
+
+plot_data$Date <- as.Date(plot_data$Date)
+
+# Shares purchased (+) or sold (-)
+plot_data$Shares_Traded <- c(
+  plot_data$Shares_to_Hold[1],
+  diff(plot_data$Shares_to_Hold)
+)
+
+# Daily hedge adjustment bar chart
+hedge_adjustment_plot <- ggplot(
+  plot_data,
+  aes(x = factor(Date, levels = sort(unique(Date))),
+      y = Shares_Traded,
+      fill = Shares_Traded >= 0)
+) +
+
+  geom_col(width = 0.7) +
+
+  geom_hline(
+    yintercept = 0,
+    color = "black",
+    linewidth = 0.5
+  ) +
+
+  scale_fill_manual(
+    values = c(
+      "TRUE" = "#287D69",
+      "FALSE" = "#C76D65"
+    ),
+    labels = c(
+      "TRUE" = "Shares Purchased",
+      "FALSE" = "Shares Sold"
+    ),
+    name = "Hedge Adjustment"
+  ) +
+
+  scale_x_discrete(
+    labels = function(dates) format(as.Date(dates), "%b %d")
+  ) +
+
+  labs(
+    title = "Daily Delta Hedge Adjustments",
+    x = "Trading Date",
+    y = "Number of SPY Shares Traded"
+  ) +
+
+  theme_minimal(base_size = 12) +
+
+  theme(
+    plot.title = element_text(
+      face = "bold",
+      hjust = 0.5
+    ),
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1
+    ),
+    legend.position = "bottom",
+    panel.grid.minor = element_blank()
+  )
+
+print(hedge_adjustment_plot)
+
+# Export
+ggsave(
+  "daily_hedge_adjustments.png",
+  hedge_adjustment_plot,
+  width = 10,
+  height = 5.5,
+  dpi = 300
+)
