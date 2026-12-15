@@ -1,7 +1,7 @@
 library(ggplot2)
 library(xts)
 
-source("american_trees.R")
+source("trees.R")
 
 df <- read.csv("data/SPY.csv")
 df$Dates <- as.Date(df$Dates, format = "%m/%d/%Y")
